@@ -1,0 +1,13 @@
+# Guarneri-style device YAML configuration
+
+# Objects only available at APS
+
+apstools.devices.ApsMachineParametersDevice:
+- name: aps
+  labels:
+  - baseline
+
+#!ophyd.EpicsSignalRO:
+#!- {name: aps_current, read_pv: "100idPySBL:SR:CurrentM", labels: ["baseline"] } 
+#!- {name: aps_uptime, read_pv: "100idPySBL:SR:LifetimeM", labels: ["baseline"] } 
+

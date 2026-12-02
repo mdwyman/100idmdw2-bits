@@ -1,0 +1,96 @@
+# Guarneri-style device YAML configuration
+
+apsbits.utils.sim_creator.predefined_device:
+- {creator: ophyd.sim.motor, name: sim_motor}
+- {creator: ophyd.sim.noisy_det, name: sim_det}
+
+apstools.devices.SimulatedApsPssShutterWithStatus:
+- name: shutter
+  labels: ["shutters"]
+
+# HHL White beam aperures
+common_100id.devices.HHLAperture:
+- name: sl1
+  prefix: "100idPySBL:SL1:"
+  labels: ["WBA"]
+  pitch_motor: "100idPySBL:m18"
+  yaw_motor: "100idPySBL:m19"
+  horizontal_motor: "100idPySBL:m16"
+  diagonal_motor: "100idPySBL:m17"
+- name: sl2
+  prefix: "100idPySBL:SL2:"
+  labels: ["WBA"]
+  pitch_motor: "100idPySBL:m35"
+  yaw_motor: "100idPySBL:m36"
+  horizontal_motor: "100idPySBL:m33"
+  diagonal_motor: "100idPySBL:m34"
+
+# AVS Filter support
+common_100id.devices.AVSfilters:
+- name: fl2
+  prefix: "100idPyFilter:FL2:"
+  labels: ["filters"]
+  translation_motor: "100idPySBL:m20"
+  
+#!# Transfocator (CRL1, CRL2) optics support
+#!common_100id.devices.JJtransfocator2xZ:
+#!- name: crl100id2x
+#!  prefix: "100idPyCRL:2x:"
+#!  labels: ["transfocators"]
+#!  pitch1_motor: "100idPyCRL:m21"
+#!  yaw1_motor: "100idPyCRL:m22"
+#!  x1_motor: "100idPyCRL:m23"
+#!  y1_motor: "100idPyCRL:m24"
+#!  pitch2_motor: "100idPyCRL:m25"
+#!  yaw2_motor: "100idPyCRL:m26"
+#!  x2_motor: "100idPyCRL:m27"
+#!  y2_motor: "100idPyCRL:m28"
+#!  z2_motor: "100idPyCRL:m29"
+
+# Multi-system Transfocator (CRL1, CRL2) optics support
+common_100id.devices.Transfocator2x_Z:
+- name: msCRL
+  prefix: "100idPyCRL:MS:"
+  labels: ["transfocators"]
+  crls: ["B", "C"]
+#  samples: ["C", "D"]
+  pitch1_motor: "100idPyCRL:m21"
+  yaw1_motor: "100idPyCRL:m22"
+  x1_motor: "100idPyCRL:m23"
+  y1_motor: "100idPyCRL:m24"
+  pitch2_motor: "100idPyCRL:m25"
+  yaw2_motor: "100idPyCRL:m26"
+  x2_motor: "100idPyCRL:m27"
+  y2_motor: "100idPyCRL:m28"
+  z2_motor: "100idPyCRL:m29"
+
+ophyd.EpicsSignal:
+- {name: "bo_reg1", read_pv: "100idPySBL:BoReg1", labels: ["metadataPV"], string: "True"}
+- {name: "bo_reg2", read_pv: "100idPySBL:BoReg2", labels: ["metadataPV"], string: "True"}
+- {name: "bo_reg3", read_pv: "100idPySBL:BoReg3", labels: ["metadataPV"], string: "True"}
+- {name: "bo_reg4", read_pv: "100idPySBL:BoReg4", labels: ["metadataPV"], string: "True"}
+- {name: "bo_reg5", read_pv: "100idPySBL:BoReg5", labels: ["metadataPV"], string: "True"}
+- {name: "bo_reg6", read_pv: "100idPySBL:BoReg6", labels: ["metadataPV"], string: "True"}
+- {name: "bo_reg7", read_pv: "100idPySBL:BoReg7", labels: ["metadataPV"], string: "True"}
+- {name: "bo_reg8", read_pv: "100idPySBL:BoReg8", labels: ["metadataPV"], string: "True"}
+- {name: "bo_reg9", read_pv: "100idPySBL:BoReg9", labels: ["metadataPV"], string: "True"}
+- {name: "bo_reg10", read_pv: "100idPySBL:BoReg10", labels: ["metadataPV"], string: "True"}
+
+ophyd.EpicsSignalRO:
+- {name: "bi_reg1", read_pv: "100idPySBL:BiReg1", labels: ["metadataPV"], string: "True"}
+- {name: "bi_reg2", read_pv: "100idPySBL:BiReg2", labels: ["metadataPV"], string: "True"}
+- {name: "bi_reg3", read_pv: "100idPySBL:BiReg3", labels: ["metadataPV"], string: "True"}
+- {name: "bi_reg4", read_pv: "100idPySBL:BiReg4", labels: ["metadataPV"], string: "True"}
+- {name: "bi_reg5", read_pv: "100idPySBL:BiReg5", labels: ["metadataPV"], string: "True"}
+- {name: "bi_reg6", read_pv: "100idPySBL:BiReg6", labels: ["metadataPV"], string: "True"}
+- {name: "bi_reg7", read_pv: "100idPySBL:BiReg7", labels: ["metadataPV"], string: "True"}
+- {name: "bi_reg8", read_pv: "100idPySBL:BiReg8", labels: ["metadataPV"], string: "True"}
+- {name: "bi_reg9", read_pv: "100idPySBL:BiReg9", labels: ["metadataPV"], string: "True"}
+- {name: "bi_reg10", read_pv: "100idPySBL:BiReg10", labels: ["metadataPV"], string: "True"}
+
+
+#common_100id.devices.xdshv_creator:
+#  - name: xdsbimorph
+#    prefix: "100idPySBL:XDS:"
+#    labels: ["bimorph", "positioners"]
+#    channels: 20
